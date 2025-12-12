@@ -29,8 +29,8 @@ logger.info(f"Starting CDA device: {DEVICE_ID} in room: {ROOM_ID}")
 publisher = MqttPublisher(
     CONFIG["broker"],
     CONFIG["port"],
-    CONFIG["username"],
-    CONFIG["password"],
+    #CONFIG["username"],
+    #CONFIG["password"],
     CONFIG["topic_prefix"],
     DEVICE_ID
 )

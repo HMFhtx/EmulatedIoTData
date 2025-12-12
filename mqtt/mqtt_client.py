@@ -2,15 +2,14 @@ import ssl
 import paho.mqtt.client as mqtt
 
 class MqttPublisher:
-    def __init__(self, broker, port, username, password, topic_prefix, device_id):
+    def __init__(self, broker, port, topic_prefix, device_id):
         self.topic_prefix = topic_prefix
         self.device_id = device_id
         self.full_topic = f"{topic_prefix}/{device_id}"
         
         # Create client with unique ID based on device_id
         self.client = mqtt.Client(client_id=f"CDA_{device_id}", protocol=mqtt.MQTTv5)
-        self.client.username_pw_set(username, password)
-        self.client.tls_set(cert_reqs=ssl.CERT_REQUIRED, tls_version=ssl.PROTOCOL_TLS)
+        #self.client.username_pw_set(username, password)
         
         # Set up callbacks for connection monitoring
         self.client.on_connect = self._on_connect
